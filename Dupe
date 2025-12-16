@@ -1,0 +1,13 @@
+
+lua
+local player = game:GetService("Players").LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local rsTools = game:GetService("ReplicatedStorage"):WaitForChild("Tools")
+
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("Tool") and not v:IsDescendantOf(rsTools) then
+        v.Parent = workspace.Terrain
+        character.Humanoid:EquipTool(v)
+        task.wait()
+    end
+end
